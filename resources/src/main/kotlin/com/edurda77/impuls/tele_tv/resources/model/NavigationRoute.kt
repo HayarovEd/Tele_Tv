@@ -7,15 +7,30 @@ sealed class NavigationRoute {
 
 
     @Serializable
-    data object Splash : NavigationRoute()
+    data class Splash(
+        val isMobile: Boolean
+    ) : NavigationRoute()
 
     @Serializable
-    data object Player : NavigationRoute()
+    data class Player(
+        val channelId: String
+    ) : NavigationRoute()
 
     @Serializable
     data class Channels(
         val downloadUrl: String
     ) : NavigationRoute()
 
+    @Serializable
+    data object LoginMobile : NavigationRoute()
 
+    @Serializable
+    data class PlayerMobile(
+        val channelId: String
+    ) : NavigationRoute()
+
+    @Serializable
+    data class ChannelsMobile(
+        val downloadUrl: String
+    ) : NavigationRoute()
 }

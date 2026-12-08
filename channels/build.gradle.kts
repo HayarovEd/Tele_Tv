@@ -28,14 +28,16 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = libs.versions.jvmTarget.get()
-    }
 
     buildFeatures {
         compose = true
     }
 }
+
+kotlin {
+    jvmToolchain(11)
+}
+
 
 dependencies {
 
@@ -61,6 +63,7 @@ dependencies {
 
     // Coil
     implementation(libs.coil.compose)
+    implementation(libs.coil.compose.svg)
 
     //date-time
     implementation(libs.kotlinx.datetime)

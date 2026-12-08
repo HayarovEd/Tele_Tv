@@ -1,8 +1,18 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+}
+
+val debugKeystoreProperties = Properties().apply {
+    val propertiesFile = rootProject.file("keystore/debug.properties")
+    if (propertiesFile.exists()) {
+        load(FileInputStream(propertiesFile))
+    }
 }
 
 android {
@@ -17,7 +27,9 @@ android {
         versionName = libs.versions.versionName.get()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        setProperty("archivesBaseName", "TeleTv_Tv_version-$versionName")
     }
+
 
     buildTypes {
         release {
@@ -29,26 +41,25 @@ android {
         }
     }
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
-    }
-    kotlinOptions {
-        jvmTarget = libs.versions.jvmTarget.get()
     }
     buildFeatures {
         compose = true
     }
 }
 
+kotlin {
+    jvmToolchain(11)
+}
+
+
 dependencies {
 
-    implementation(project(":domain"))
-    implementation(project(":data"))
+    implementation(project(":base_module"))
     implementation(project(":resources"))
-    implementation(project(":login"))
-    implementation(project(":player"))
-    implementation(project(":channels"))
-    implementation(project(":splash_screen"))
+    implementation(project(":domain"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
@@ -64,13 +75,8 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+    coreLibraryDesugaring (libs.desugar.jdk.libs)
 
-    //Koin
-    implementation(libs.koin.core)
-    implementation(libs.koin.android)
-
-    //navigation
-    implementation(libs.androidx.navigation.compose)
 
     // SplashScreen
     implementation(libs.androidx.core.splashscreen)

@@ -1,10 +1,13 @@
+import java.io.FileInputStream
+import java.util.Properties
+import kotlin.apply
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
 }
-
 android {
     namespace = "com.edurda77.impuls.tele_tv"
     compileSdk = libs.versions.compileSdk.get().toInt()
@@ -15,7 +18,7 @@ android {
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = libs.versions.versionCode.get().toInt()
         versionName = libs.versions.versionName.get()
-
+        setProperty("archivesBaseName", "TeleTv-$versionName")
     }
 
     buildTypes {
@@ -32,23 +35,21 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = libs.versions.jvmTarget.get()
-    }
     buildFeatures {
         compose = true
     }
 }
 
+kotlin {
+    jvmToolchain(11)
+}
+
+
 dependencies {
 
-    implementation(project(":domain"))
-    implementation(project(":data"))
+    implementation(project(":base_module"))
     implementation(project(":resources"))
-    implementation(project(":login"))
-    implementation(project(":player"))
-    implementation(project(":channels"))
-    implementation(project(":splash_screen"))
+    implementation(project(":domain"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
@@ -66,13 +67,6 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
 
     coreLibraryDesugaring (libs.desugar.jdk.libs)
-
-    //Koin
-    implementation(libs.koin.core)
-    implementation(libs.koin.android)
-
-    //navigation
-    implementation(libs.androidx.navigation.compose)
 
     // SplashScreen
     implementation(libs.androidx.core.splashscreen)

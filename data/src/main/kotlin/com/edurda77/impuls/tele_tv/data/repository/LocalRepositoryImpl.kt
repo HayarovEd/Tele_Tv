@@ -22,7 +22,7 @@ class LocalRepositoryImpl(
     private val dao = db.channelDao
 
     @OptIn(ExperimentalTime::class)
-    override suspend fun insertLocation(
+    override suspend fun insertChannel(
         tvChannel: TvChannel
     ): ResultWork<Unit, DataError.LocalDateBase> {
         return handleWriteToDataBase {
@@ -49,7 +49,8 @@ class LocalRepositoryImpl(
                         tvgLogo = it.tvgLogo,
                         tvgChannelNumber = it.tvgChno,
                         name = it.name,
-                        url = it.url
+                        url = it.url,
+                        categoryIds = listOf()//TODO
                     )
                 }
             }

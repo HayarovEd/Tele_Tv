@@ -3,6 +3,7 @@ package com.edurda77.impuls.tele_tv.player
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -13,7 +14,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.MaterialTheme
@@ -22,19 +25,23 @@ import com.edurda77.impuls.tele_tv.domain.model.TvChannel
 import com.edurda77.impuls.tele_tv.domain.model.TvEpg
 import com.edurda77.impuls.tele_tv.resources.R
 import com.edurda77.impuls.tele_tv.resources.theme.Tele_TvTheme
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
 @Composable
 fun ChannelMenu(
-    channels: List<TvChannel>,
-    allTvEpg: List<TvEpg>,
+    channels: ImmutableList<TvChannel>,
+    allTvEpg: Map<String, TvEpg>,
     selectedIndex: Int?,
     modifier: Modifier = Modifier,
+    heightItem: Dp,
     focusedIndex: Int?,
     currentTime: Long,
 ) {
     val scrollState = rememberLazyListState()
+
     LaunchedEffect(focusedIndex) {
         if (focusedIndex != null && focusedIndex >= 0) {
             val countVisible = scrollState.layoutInfo.visibleItemsInfo.size
@@ -45,30 +52,38 @@ fun ChannelMenu(
             scrollState.scrollToItem(scrolledIndex)
         }
     }
-        Column(modifier = modifier.padding(16.dp)) {
-            Text(
-                text = stringResource(R.string.channels),
-                color = MaterialTheme.colorScheme.onBackground,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold
-            )
-            LazyColumn(
-                state = scrollState,
-                modifier = modifier
-                    .fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(15.dp)
-            ) {
-                items(channels) { channel ->
-                    ChannelItem(
-                        channel = channel,
-                        isCurrent = selectedIndex != null && channel == channels[selectedIndex],
-                        isFocused = focusedIndex != null && channel == channels[focusedIndex],
-                        tvEpg = allTvEpg.firstOrNull { it.channelUuid == channel.tvgId },
-                        currentTime = currentTime
-                    )
-                }
+    Column(modifier = modifier.padding(16.dp)) {
+        Text(
+            modifier = Modifier.fillMaxWidth(),
+            text = stringResource(R.string.channels),
+            color = MaterialTheme.colorScheme.onBackground,
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
+        )
+        LazyColumn(
+            state = scrollState,
+            modifier = modifier
+                .fillMaxWidth(),
+            contentPadding = PaddingValues(vertical = 5.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            items(
+                items = channels,
+                key = {
+                    it.tvgChannelNumber
+                }) { channel ->
+                ChannelItem(
+                    channel = channel,
+                    isCurrent = selectedIndex != null && channel == channels[selectedIndex],
+                    isFocused = focusedIndex != null && channel == channels[focusedIndex],
+                    tvEpg = allTvEpg[channel.tvgId],
+                    currentTime = currentTime,
+                    height = heightItem
+                )
             }
         }
+    }
 }
 
 @OptIn(ExperimentalTime::class)
@@ -82,7 +97,8 @@ private fun ChannelMenuView() {
             tvgLogo = "",
             tvgChannelNumber = it,
             name = "channel",
-            url = ""
+            url = "",
+            categoryIds = listOf("33")
         )
     }
     val epgs = (1..10).map {
@@ -100,10 +116,11 @@ private fun ChannelMenuView() {
     }
     Tele_TvTheme {
         ChannelMenu(
-            channels = channels,
+            channels = channels.toImmutableList(),
             selectedIndex = 1,
-            focusedIndex = 2,
-            allTvEpg = epgs,
+            focusedIndex = 0,
+            allTvEpg = epgs.associateBy { it.channelUuid },
+            heightItem = 40.dp,
             currentTime = Clock.System.now().epochSeconds,
         )
     }

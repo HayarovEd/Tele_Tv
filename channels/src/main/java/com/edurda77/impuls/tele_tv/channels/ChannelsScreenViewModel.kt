@@ -1,10 +1,11 @@
 package com.edurda77.impuls.tele_tv.channels
 
-import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
+import com.edurda77.impuls.tele_tv.domain.model.Category
+import com.edurda77.impuls.tele_tv.domain.model.TvChannel
 import com.edurda77.impuls.tele_tv.domain.repository.DataStoreRepository
 import com.edurda77.impuls.tele_tv.domain.repository.DownloadRepository
 import com.edurda77.impuls.tele_tv.domain.repository.Installer
@@ -15,8 +16,12 @@ import com.edurda77.impuls.tele_tv.domain.utils.APK_EXT
 import com.edurda77.impuls.tele_tv.domain.utils.DELAY_MINUTE
 import com.edurda77.impuls.tele_tv.domain.utils.DownloadStatus
 import com.edurda77.impuls.tele_tv.domain.utils.ResultWork
+import com.edurda77.impuls.tele_tv.domain.utils.createCategoryChannelMap
+import com.edurda77.impuls.tele_tv.domain.utils.radioCh
+import com.edurda77.impuls.tele_tv.domain.utils.radioCt
 import com.edurda77.impuls.tele_tv.resources.model.NavigationRoute
 import com.edurda77.impuls.tele_tv.resources.uikit.asUiText
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -62,16 +67,6 @@ class ChannelsScreenViewModel(
 
     fun onAction(action: ChannelsScreenAction) {
         when (action) {
-            is ChannelsScreenAction.UpdateFocusedIndex -> {
-                _state.value.copy(
-                    focusedChannelId = action.id,
-                )
-                    .updateState()
-            }
-
-            ChannelsScreenAction.SaveSelectedChannel -> {
-                saveLastChannel()
-            }
 
             ChannelsScreenAction.DownloadUpdate -> {
                 downloadAndInstall()
@@ -79,6 +74,17 @@ class ChannelsScreenViewModel(
 
             ChannelsScreenAction.Logout -> {
                 logout()
+            }
+
+            is ChannelsScreenAction.SaveChosenChannel -> {
+                saveChannel(action.channel)
+            }
+
+            is ChannelsScreenAction.UpdateSelectedTabIndex -> {
+                _state.value.copy(
+                    selectedTabIndex = action.category,
+                )
+                    .updateState()
             }
         }
     }
@@ -90,47 +96,65 @@ class ChannelsScreenViewModel(
         )
             .updateState()
         viewModelScope.launch {
-            dataStoreRepository.getLastChannel()?.let {
-                _state.value.copy(
-                    focusedChannelId = it
-                )
-                    .updateState()
-            }
-        }
-        viewModelScope.launch {
             val credintial = dataStoreRepository.getCredintial()
             _state.value.copy(
                 credintial = credintial,
             )
                 .updateState()
             credintial?.let {
-                when (val resultTvChannels = remoteRepository.getTvChannels(
-                    username = credintial.username,
-                    password = credintial.password
-                )) {
-                    is ResultWork.Error -> {
-                        _state.value.copy(
-                            isLoading = false,
-                            message = resultTvChannels.error.asUiText()
+                val channelsDiff = async {
+                    remoteRepository.getTvChannels(
+                        username = credintial.username,
+                        password = credintial.password
+                    )
+                }
+                val categoriesDiff = async {
+                    remoteRepository.getCategories(
+                        username = credintial.username,
+                        password = credintial.password
+                    )
+                }
+                val resultTvChannels = channelsDiff.await()
+                val resultCategories = categoriesDiff.await()
+                when {
+                    resultTvChannels is ResultWork.Error -> {
+                        _state.value = _state.value.copy(
+                            message = resultTvChannels.error.asUiText(),
+                            isLoading = false
                         )
-                            .updateState()
+                        return@launch
                     }
 
-                    is ResultWork.Success -> {
-                        _state.value.copy(
-                            isLoading = false,
-                            tvChannels = resultTvChannels.data
+                    resultCategories is ResultWork.Error -> {
+                        _state.value = _state.value.copy(
+                            message = resultCategories.error.asUiText(),
+                            isLoading = false
                         )
-                            .updateState()
-                        if (resultTvChannels.data.isNotEmpty() && state.value.focusedChannelId == null) {
-                            _state.value.copy(
-                                focusedChannelId = resultTvChannels.data.first().tvgId
-                            )
-                                .updateState()
-                        }
+                        return@launch
+                    }
+
+                    resultTvChannels is ResultWork.Success && resultCategories is ResultWork.Success -> {
+
+                        val groupedMap = createCategoryChannelMap(
+                            categories = resultCategories.data,
+                            channels = resultTvChannels.data
+                        )
+
+                        val radio = mapOf(
+                            radioCt to listOf(radioCh)
+                        )
+                        _state.value = _state.value.copy(
+                            categories = resultCategories.data,
+                            tvChannels = resultTvChannels.data,
+                            groupedTvChannels = groupedMap + radio,
+                            selectedTabIndex = groupedMap.keys.first(),
+                            isLoading = false,
+                            message = null
+                        )
                     }
                 }
             }
+
         }
     }
 
@@ -150,8 +174,6 @@ class ChannelsScreenViewModel(
                     )
                         .updateState()
                     val currentVersion = serviceRepository.getVersionName()
-                    Log.d("REST TELE TV", "release ${result.data.lastVersion}")
-                    Log.d("REST TELE TV", "currentVersion $currentVersion")
                     currentVersion?.let {
                         _state.value.copy(
                             enableUpdate = currentVersion < result.data.lastVersion
@@ -208,19 +230,6 @@ class ChannelsScreenViewModel(
         }
     }
 
-    private fun saveLastChannel() {
-        viewModelScope.launch {
-            state.value.focusedChannelId?.let {
-                dataStoreRepository.saveLastChannel(it)
-                state.value.scrolledIndex?.let { index ->
-                    localRepository.insertLocation(state.value.tvChannels[index])
-                }
-                delay(300)
-                _eventFlow.emit(UiChannelsEvents.PlayerNavigationEvent)
-            }
-        }
-    }
-
     private fun getLastChannels() {
         viewModelScope.launch {
             localRepository.getAllChannels().collect { collector ->
@@ -250,16 +259,33 @@ class ChannelsScreenViewModel(
                 delay(DELAY_MINUTE)
                 _state.value.copy(
                     currentTime = Clock.System.now()
-                        .toLocalDateTime(TimeZone.currentSystemDefault()).time
+                        .toLocalDateTime(TimeZone.currentSystemDefault())
                 )
                     .updateState()
             }
         }
     }
 
+    private fun saveChannel(channel: TvChannel) {
+        viewModelScope.launch {
+            when (val result = localRepository.insertChannel(channel)) {
+                is ResultWork.Error -> {
+                    _state.value.copy(
+                        message = result.error.asUiText(),
+                    )
+                        .updateState()
+                }
+
+                is ResultWork.Success -> {
+                    _eventFlow.emit(UiChannelsEvents.PlayerNavigationEvent(channel.tvgId))
+                }
+            }
+        }
+    }
+
     private fun logout() {
         viewModelScope.launch {
-            dataStoreRepository.clearCredintial()
+            //  dataStoreRepository.clearCredintial()
             _eventFlow.emit(UiChannelsEvents.LoginNavigationEvent)
         }
     }

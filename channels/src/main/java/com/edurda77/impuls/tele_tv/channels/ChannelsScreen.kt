@@ -3,6 +3,11 @@ package com.edurda77.impuls.tele_tv.channels
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,31 +19,49 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
+import androidx.tv.material3.Tab
+import androidx.tv.material3.TabDefaults
+import androidx.tv.material3.TabRow
 import androidx.tv.material3.Text
+import com.edurda77.impuls.tele_tv.domain.model.Category
 import com.edurda77.impuls.tele_tv.domain.model.TvChannel
+import com.edurda77.impuls.tele_tv.domain.utils.createCategoryChannelMap
 import com.edurda77.impuls.tele_tv.resources.R
+import com.edurda77.impuls.tele_tv.resources.model.TypeFactory
 import com.edurda77.impuls.tele_tv.resources.theme.Tele_TvTheme
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.compose.koinViewModel
@@ -46,8 +69,9 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun ChannelsScreenRoot(
     viewModel: ChannelsScreenViewModel = koinViewModel(),
-    onNavigateTopPlayer: () -> Unit,
-    onNavigateToLogin: () -> Unit
+    typeFactory: TypeFactory,
+    onNavigateToPlayer: (String) -> Unit,
+    onNavigateToLogin: () -> Unit,
 ) {
     BackHandler { }
 
@@ -56,12 +80,13 @@ fun ChannelsScreenRoot(
     LaunchedEffect(key1 = true) {
         viewModel.eventFlow.collectLatest { event ->
             when (event) {
-                UiChannelsEvents.PlayerNavigationEvent -> {
-                    onNavigateTopPlayer()
-                }
 
                 UiChannelsEvents.LoginNavigationEvent -> {
                     onNavigateToLogin()
+                }
+
+                is UiChannelsEvents.PlayerNavigationEvent -> {
+                    onNavigateToPlayer(event.channelId)
                 }
             }
         }
@@ -69,41 +94,27 @@ fun ChannelsScreenRoot(
 
     ChannelsScreenScreen(
         state = state,
-        onAction = viewModel::onAction
+        typeFactory = typeFactory,
+        onAction = viewModel::onAction,
     )
 }
 
 @Composable
 private fun ChannelsScreenScreen(
     modifier: Modifier = Modifier,
+    typeFactory: TypeFactory,
     state: ChannelsScreenState,
     onAction: (ChannelsScreenAction) -> Unit,
 ) {
     val scrollState = rememberLazyGridState()
+    val configuration = LocalWindowInfo.current.containerDpSize
+    val screenWidth = configuration.width
+   // val screenWidth = configuration.screenWidthDp.dp
+    //val screenHeight = configuration.screenHeightDp.dp
 
-    /*LaunchedEffect(state.tvChannels) {
-        if (state.focusedChannelId != null) {
-            *//*val countVisible = scrollState.layoutInfo.visibleItemsInfo.size
-            val scrolledIndex = when (state.focusedChannelId) {
-                in 0..<countVisible/2  -> 0
-                else -> state.focusedChannelId - countVisible/2
-            }*//*
-            state.scrolledIndex?.let { scrollState.scrollToItem(it) }
-        }
-    }*/
-
-    /*LaunchedEffect(state.focusedIndex) {
-        if (state.focusedIndex >= 0) {
-            val countVisible = scrollState.layoutInfo.visibleItemsInfo.size
-            val scrolledIndex = when (state.focusedIndex) {
-                in 0..<countVisible/2  -> 0
-                else -> state.focusedIndex - countVisible/2
-            }
-            scrollState.animateScrollToItem(scrolledIndex)
-        }
-    }*/
-
-
+    val focusRequester = remember { FocusRequester().apply {
+        requestFocus(FocusDirection.Down)
+    } }
     Surface(
         modifier = modifier.fillMaxSize(),
         colors = SurfaceDefaults.colors(
@@ -121,7 +132,7 @@ private fun ChannelsScreenScreen(
                         )
                     )
                 )
-                .padding(15.dp),
+                .padding(25.dp),
         ) {
             Row(
                 modifier = modifier
@@ -130,7 +141,10 @@ private fun ChannelsScreenScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.logo61),
+                    painter = when (typeFactory) {
+                        TypeFactory.TELE -> painterResource(id = R.drawable.logo61)
+                        TypeFactory.PTK -> painterResource(id = R.drawable.ptk_logo_crop)
+                    },
                     contentDescription = "",
                     contentScale = ContentScale.FillHeight,
                     modifier = modifier
@@ -138,6 +152,7 @@ private fun ChannelsScreenScreen(
                 )
                 StatusPanel(
                     currentTime = state.currentTime,
+                    user = state.credintial?.username?:"",
                     isEnableUpdate = state.enableUpdate,
                     onUpdateClick = {
                         onAction(ChannelsScreenAction.DownloadUpdate)
@@ -177,20 +192,80 @@ private fun ChannelsScreenScreen(
                 ) {
                     items(state.lastTvChannels) { tvChannel ->
                         ChannelItem(
-                            onAction = onAction,
                             modifier = modifier,
                             tvChannel = tvChannel,
-                            state = state
+                            onClickChannel = {
+                                onAction(ChannelsScreenAction.SaveChosenChannel(tvChannel))
+                            }
                         )
                     }
                 }
                 Spacer(modifier = modifier.height(15.dp))
-                Text(
-                    modifier = modifier,
-                    text = stringResource(R.string.channels),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.tertiary,
-                )
+                Row(
+                    modifier = modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester)
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.Start
+                ) {
+                    TabRow(
+                        modifier = modifier
+                            .width(screenWidth-30.dp),
+                        selectedTabIndex = -1
+                    ) {
+                        state.groupedTvChannels.keys.forEach {
+                            val interactionSource = remember { MutableInteractionSource() }
+                            val isFocused by interactionSource.collectIsFocusedAsState()
+                            Tab(
+                                modifier = modifier
+                                    .padding(horizontal = 8.dp)
+                                    .border(
+                                        width = if (isFocused) 3.dp else 1.dp,
+                                        color = if (state.selectedTabIndex == it ) MaterialTheme.colorScheme.onBackground else Color.Transparent,
+                                        shape = MaterialTheme.shapes.extraLarge
+                                    )
+                                    .background(
+                                        color = when {
+                                            isFocused -> MaterialTheme.colorScheme.inverseSurface
+                                            /*state.selectedTabIndex == it -> MaterialTheme.colorScheme.surfaceVariant.copy(
+                                                alpha = 0.5f
+                                            )*/
+
+                                            else -> Color.Transparent
+                                        },
+                                        shape = MaterialTheme.shapes.extraLarge
+                                    )
+                                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                                selected = state.selectedTabIndex == it,
+                                colors = TabDefaults.pillIndicatorTabColors(
+                                    selectedContentColor = MaterialTheme.colorScheme.onSurface,
+                                    focusedContentColor = MaterialTheme.colorScheme.surface,
+                                ),
+                                interactionSource = interactionSource,
+                                onClick = {
+
+                                },
+                                onFocus = {
+                                    onAction(ChannelsScreenAction.UpdateSelectedTabIndex(it))
+                                }
+                            ) {
+
+                                Text(
+                                    modifier = modifier
+                                        .basicMarquee(),
+                                    text = it.name,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontSize = if (isFocused) 25.sp else 22.sp
+                                    ),
+                                    color = when {
+                                        isFocused -> MaterialTheme.colorScheme.inverseOnSurface
+                                        else -> MaterialTheme.colorScheme.tertiary
+                                    },
+                                )
+                            }
+                        }
+                    }
+                }
                 Spacer(modifier = modifier.height(15.dp))
                 LazyVerticalGrid(
                     state = scrollState,
@@ -199,68 +274,69 @@ private fun ChannelsScreenScreen(
                     contentPadding = PaddingValues(10.dp),
                     columns = GridCells.Fixed(6),
                 ) {
-                    items(state.tvChannels) { tvChannel ->
+                    items(
+                        items = state.groupedTvChannels[state.selectedTabIndex]?:emptyList(),
+                        key = {
+                            it.tvgId
+                        }
+                    ) { tvChannel ->
                         ChannelItem(
-                            onAction = onAction,
                             modifier = modifier,
                             tvChannel = tvChannel,
-                            state = state
+                            onClickChannel = {
+                                onAction(ChannelsScreenAction.SaveChosenChannel(tvChannel))
+                            }
                         )
                     }
                 }
             }
-            /* if (state.enableUpdate&&!state.isUpdating) {
-                 Button(
-                     modifier = modifier
-                         .align(Alignment.BottomCenter)
-                         .padding(vertical = 15.dp, horizontal = 100.dp)
-                         .fillMaxWidth(),
-                     colors = ButtonDefaults.colors(
-                         containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                         disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-                     ),
-                     onClick = {
-                         onAction(ChannelsScreenAction.DownloadUpdate)
-                     }
-                 ) {
-                     Text(
-                         modifier = modifier.fillMaxWidth(),
-                         text = stringResource(R.string.enable_update),
-                         style = MaterialTheme.typography.bodyMedium,
-                         color = MaterialTheme.colorScheme.onSecondaryContainer,
-                         textAlign = TextAlign.Center
-                     )
-                 }
-             }*/
         }
     }
 }
 
-@Preview
+@Preview(
+    device = Devices.TV_1080p
+)
 @Composable
 private fun Preview() {
+    val categories = (1..5).map {
+        Category(
+            key = "$it",
+            name = "category $it"
+        )
+    }
     val channels = (1..10).map {
+        val ct = categories[it % categories.size].key
         TvChannel(
             tvgId = "id$it",
             tvgLogo = "",
             tvgChannelNumber = it,
             name = "channel",
-            url = ""
+            url = "",
+            categoryIds = listOf(ct)
         )
     }
     Tele_TvTheme {
         ChannelsScreenScreen(
             state = ChannelsScreenState(
                 tvChannels = channels,
-                focusedChannelId = "id1",
-                lastTvChannels = channels
+                categories = categories,
+                groupedTvChannels = createCategoryChannelMap(
+                    categories = categories,
+                    channels = channels
+                ),
+                lastTvChannels = channels,
+                selectedTabIndex = categories.first()
             ),
-            onAction = {}
+            onAction = {},
+            typeFactory = TypeFactory.TELE
         )
     }
 }
 
-@Preview()
+@Preview(
+    device = Devices.TV_1080p
+)
 @Composable
 private fun Preview2() {
     val channels = (1..10).map {
@@ -269,23 +345,27 @@ private fun Preview2() {
             tvgLogo = "",
             tvgChannelNumber = it,
             name = "Channel",
-            url = ""
+            url = "",
+            categoryIds = listOf("33")
         )
     }
     Tele_TvTheme {
         ChannelsScreenScreen(
             state = ChannelsScreenState(
                 tvChannels = channels,
-                focusedChannelId = "id1",
+                // focusedChannelId = "id1",
                 enableUpdate = true,
                 lastTvChannels = channels
             ),
-            onAction = {}
+            onAction = {},
+            typeFactory = TypeFactory.PTK
         )
     }
 }
 
-@Preview()
+@Preview(
+    device = Devices.TV_1080p
+)
 @Composable
 private fun Preview3() {
     val channels = (1..10).map {
@@ -294,19 +374,21 @@ private fun Preview3() {
             tvgLogo = "",
             tvgChannelNumber = it,
             name = "channel",
-            url = ""
+            url = "",
+            categoryIds = listOf("33")
         )
     }
     Tele_TvTheme {
         ChannelsScreenScreen(
             state = ChannelsScreenState(
                 tvChannels = channels,
-                focusedChannelId = "id1",
+                //  focusedChannelId = "id1",
                 enableUpdate = true,
                 isUpdating = true,
                 lastTvChannels = channels
             ),
-            onAction = {}
+            onAction = {},
+            typeFactory = TypeFactory.TELE
         )
     }
 }

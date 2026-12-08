@@ -2,6 +2,10 @@
 
     <string name="app_name">Теле ТВ для приставки</string>
     <string name="app_name_tv">Теле ТВ для тв</string>
+    <string name="app_name_mobile">Теле ТВ для мобильных</string>
+
+    <string name="app_name_ptk">ПТК для приставки</string>
+    <string name="app_name_ptk_tv">ПТК для ТВ</string>
 
     <string name="server_error">Ошибка сервера</string>
     <string name="unknown_error">Незивестная ошибка</string>
@@ -35,4 +39,5 @@
     <string name="channels">Каналы</string>
     <string name="epg_udpating">Программа загружается</string>
     <string name="channel_temporary_unvailable">Канал временно недоступен</string>
+    <string name="current_version">Версия</string>
 </resources>
