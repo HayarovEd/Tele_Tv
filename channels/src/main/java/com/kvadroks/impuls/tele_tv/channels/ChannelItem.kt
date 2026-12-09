@@ -24,7 +24,7 @@ import com.kvadroks.impuls.tele_tv.domain.model.TvChannel
 @Composable
 fun ChannelItem(
     modifier: Modifier = Modifier,
-    tvChannel: com.kvadroks.impuls.tele_tv.domain.model.TvChannel,
+    tvChannel: TvChannel,
     onClickChannel: () -> Unit
 ) {
     val configuration = LocalWindowInfo.current.containerSize
@@ -73,7 +73,7 @@ fun ChannelItem(
 private fun ChannelItemView(
 ) {
     ChannelItem(
-        tvChannel = _root_ide_package_.com.kvadroks.impuls.tele_tv.domain.model.TvChannel(
+        tvChannel = TvChannel(
             tvgId = "222",
             tvgLogo = "",
             tvgChannelNumber = 2,

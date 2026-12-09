@@ -118,7 +118,6 @@ fun ChannelItem(
     }
 }
 
-@OptIn(ExperimentalTime::class)
 @Preview
 @Composable
 private fun ChannelItemView() {
@@ -151,7 +150,6 @@ private fun ChannelItemView() {
     }
 }
 
-@OptIn(ExperimentalTime::class)
 @Preview
 @Composable
 private fun ChannelItemView2() {

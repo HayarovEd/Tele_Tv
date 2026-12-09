@@ -3,7 +3,6 @@ package com.kvadroks.impuls.tele_tv.resources.uikit
 import com.kvadroks.impuls.tele_tv.domain.utils.ResultWork
 import com.kvadroks.impuls.tele_tv.domain.utils.DataError
 import com.kvadroks.impuls.tele_tv.resources.R
-import com.kvadroks.resources.uikit.UiText
 
 
 fun DataError.asUiText(): UiText {

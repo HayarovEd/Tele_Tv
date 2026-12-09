@@ -16,10 +16,7 @@ const val DOWNLOAD_PTK_URL = "https://apps.kvadroks.ru/api/links/e0819c86-370d-4
 const val DOWNLOAD_PTK_TV_URL = "https://apps.kvadroks.ru/api/links/59000495-5b7c-46f4-88c1-23b275e4dc53/"
 const val APK_EXT = "apk"
 
-const val  VORBIS_MP4_FORMAT = "webtv-h264-vorbis-mp4"//no sound
-const val  AAC_MPEGTS_FORMAT = "webtv-h264-aac-mpegts" //bad sound
-const val  VORBIS_VP8_FORMAT = "webtv-vp8-vorbis-webm"
-const val MATROSHKA_FORMAT  = "webtv-h264-aac-matroska"
+
 
 const val TB_CHANNEL = "tb_channel"
 const val TB_CHANNEL_ID = "tb_channel_id"

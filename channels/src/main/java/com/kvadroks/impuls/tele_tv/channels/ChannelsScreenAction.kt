@@ -4,8 +4,8 @@ import com.kvadroks.impuls.tele_tv.domain.model.Category
 import com.kvadroks.impuls.tele_tv.domain.model.TvChannel
 
 sealed interface ChannelsScreenAction {
-    class SaveChosenChannel(val channel: com.kvadroks.impuls.tele_tv.domain.model.TvChannel) : ChannelsScreenAction
+    class SaveChosenChannel(val channel: TvChannel) : ChannelsScreenAction
     data object DownloadUpdate : ChannelsScreenAction
     data object Logout : ChannelsScreenAction
-    class UpdateSelectedTabIndex(val category: com.kvadroks.impuls.tele_tv.domain.model.Category): ChannelsScreenAction
+    class UpdateSelectedTabIndex(val category: Category): ChannelsScreenAction
 }

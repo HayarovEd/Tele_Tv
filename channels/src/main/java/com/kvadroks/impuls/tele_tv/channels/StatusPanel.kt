@@ -88,8 +88,7 @@ fun StatusPanel(
     }
 }
 
-@OptIn(ExperimentalTime::class)
-@Preview()
+@Preview
 @Composable
 fun StatusPanelView() {
     Tele_TvTheme {

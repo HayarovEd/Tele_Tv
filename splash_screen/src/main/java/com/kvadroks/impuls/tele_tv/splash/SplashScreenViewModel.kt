@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 
 class SplashScreenViewModel(
     private val dataStoreRepository: DataStoreRepository,
-    private val savedStateHandle: SavedStateHandle,
+    savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
     private val isMobile = savedStateHandle.toRoute<NavigationRoute.Splash>().isMobile

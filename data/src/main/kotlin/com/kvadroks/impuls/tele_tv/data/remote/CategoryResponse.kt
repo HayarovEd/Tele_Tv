@@ -7,5 +7,5 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class CategoryResponse(
     @SerialName("entries")
-    val entries: List<com.kvadroks.impuls.tele_tv.data.remote.EntryDto>
+    val entries: List<EntryDto>
 )

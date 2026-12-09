@@ -55,6 +55,8 @@ import androidx.tv.material3.Tab
 import androidx.tv.material3.TabDefaults
 import androidx.tv.material3.TabRow
 import androidx.tv.material3.Text
+import com.kvadroks.impuls.tele_tv.domain.model.Category
+import com.kvadroks.impuls.tele_tv.domain.model.TvChannel
 import com.kvadroks.impuls.tele_tv.domain.utils.createCategoryChannelMap
 import com.kvadroks.impuls.tele_tv.resources.R
 import com.kvadroks.impuls.tele_tv.resources.model.TypeFactory
@@ -106,12 +108,14 @@ private fun ChannelsScreenScreen(
     val scrollState = rememberLazyGridState()
     val configuration = LocalWindowInfo.current.containerDpSize
     val screenWidth = configuration.width
-   // val screenWidth = configuration.screenWidthDp.dp
+    // val screenWidth = configuration.screenWidthDp.dp
     //val screenHeight = configuration.screenHeightDp.dp
 
-    val focusRequester = remember { FocusRequester().apply {
-        requestFocus(FocusDirection.Down)
-    } }
+    val focusRequester = remember {
+        FocusRequester().apply {
+            requestFocus(FocusDirection.Down)
+        }
+    }
     Surface(
         modifier = modifier.fillMaxSize(),
         colors = SurfaceDefaults.colors(
@@ -149,7 +153,7 @@ private fun ChannelsScreenScreen(
                 )
                 StatusPanel(
                     currentTime = state.currentTime,
-                    user = state.credintial?.username?:"",
+                    user = state.credintial?.username ?: "",
                     isEnableUpdate = state.enableUpdate,
                     onUpdateClick = {
                         onAction(ChannelsScreenAction.DownloadUpdate)
@@ -207,7 +211,7 @@ private fun ChannelsScreenScreen(
                 ) {
                     TabRow(
                         modifier = modifier
-                            .width(screenWidth-30.dp),
+                            .width(screenWidth - 30.dp),
                         selectedTabIndex = -1
                     ) {
                         state.groupedTvChannels.keys.forEach {
@@ -218,7 +222,7 @@ private fun ChannelsScreenScreen(
                                     .padding(horizontal = 8.dp)
                                     .border(
                                         width = if (isFocused) 3.dp else 1.dp,
-                                        color = if (state.selectedTabIndex == it ) MaterialTheme.colorScheme.onBackground else Color.Transparent,
+                                        color = if (state.selectedTabIndex == it) MaterialTheme.colorScheme.onBackground else Color.Transparent,
                                         shape = MaterialTheme.shapes.extraLarge
                                     )
                                     .background(
@@ -272,7 +276,7 @@ private fun ChannelsScreenScreen(
                     columns = GridCells.Fixed(6),
                 ) {
                     items(
-                        items = state.groupedTvChannels[state.selectedTabIndex]?:emptyList(),
+                        items = state.groupedTvChannels[state.selectedTabIndex] ?: emptyList(),
                         key = {
                             it.tvgId
                         }
@@ -297,14 +301,14 @@ private fun ChannelsScreenScreen(
 @Composable
 private fun Preview() {
     val categories = (1..5).map {
-        _root_ide_package_.com.kvadroks.impuls.tele_tv.domain.model.Category(
+        Category(
             key = "$it",
             name = "category $it"
         )
     }
     val channels = (1..10).map {
         val ct = categories[it % categories.size].key
-        _root_ide_package_.com.kvadroks.impuls.tele_tv.domain.model.TvChannel(
+        TvChannel(
             tvgId = "id$it",
             tvgLogo = "",
             tvgChannelNumber = it,
@@ -337,7 +341,7 @@ private fun Preview() {
 @Composable
 private fun Preview2() {
     val channels = (1..10).map {
-        _root_ide_package_.com.kvadroks.impuls.tele_tv.domain.model.TvChannel(
+       TvChannel(
             tvgId = "id$it",
             tvgLogo = "",
             tvgChannelNumber = it,
@@ -366,7 +370,7 @@ private fun Preview2() {
 @Composable
 private fun Preview3() {
     val channels = (1..10).map {
-        _root_ide_package_.com.kvadroks.impuls.tele_tv.domain.model.TvChannel(
+        TvChannel(
             tvgId = "id$it",
             tvgLogo = "",
             tvgChannelNumber = it,

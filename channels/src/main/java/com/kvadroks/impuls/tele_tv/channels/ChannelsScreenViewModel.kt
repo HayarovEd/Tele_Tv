@@ -5,6 +5,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.kvadroks.impuls.tele_tv.domain.model.TvChannel
+import com.kvadroks.impuls.tele_tv.domain.repository.DataStoreRepository
+import com.kvadroks.impuls.tele_tv.domain.repository.DownloadRepository
+import com.kvadroks.impuls.tele_tv.domain.repository.Installer
+import com.kvadroks.impuls.tele_tv.domain.repository.LocalRepository
+import com.kvadroks.impuls.tele_tv.domain.repository.RemoteRepository
+import com.kvadroks.impuls.tele_tv.domain.repository.ServiceRepository
 import com.kvadroks.impuls.tele_tv.domain.utils.APK_EXT
 import com.kvadroks.impuls.tele_tv.domain.utils.DELAY_MINUTE
 import com.kvadroks.impuls.tele_tv.domain.utils.DownloadStatus
@@ -31,12 +37,12 @@ import kotlin.time.ExperimentalTime
 
 class ChannelsScreenViewModel(
     savedStateHandle: SavedStateHandle,
-    private val remoteRepository: com.kvadroks.impuls.tele_tv.domain.repository.RemoteRepository,
-    private val dataStoreRepository: com.kvadroks.impuls.tele_tv.domain.repository.DataStoreRepository,
-    private val downloadRepository: com.kvadroks.impuls.tele_tv.domain.repository.DownloadRepository,
-    private val serviceRepository: com.kvadroks.impuls.tele_tv.domain.repository.ServiceRepository,
-    private val installer: com.kvadroks.impuls.tele_tv.domain.repository.Installer,
-    private val localRepository: com.kvadroks.impuls.tele_tv.domain.repository.LocalRepository,
+    private val remoteRepository: RemoteRepository,
+    private val dataStoreRepository: DataStoreRepository,
+    private val downloadRepository: DownloadRepository,
+    private val serviceRepository: ServiceRepository,
+    private val installer: Installer,
+    private val localRepository: LocalRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ChannelsScreenState())

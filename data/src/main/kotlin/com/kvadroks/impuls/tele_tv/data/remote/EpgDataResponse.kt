@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class EpgDataResponse(
     @SerialName("entries")
-    val epgDtos: List<com.kvadroks.impuls.tele_tv.data.remote.EpgDto>,
+    val epgDtos: List<EpgDto>,
     @SerialName("totalCount")
     val totalCount: Int
 )

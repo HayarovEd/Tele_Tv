@@ -4,14 +4,13 @@ package com.kvadroks.impuls.tele_tv.player
 import com.kvadroks.impuls.tele_tv.domain.model.Credintial
 import com.kvadroks.impuls.tele_tv.domain.model.TvChannel
 import com.kvadroks.impuls.tele_tv.domain.model.TvEpg
-import com.kvadroks.resources.uikit.UiText
+import com.kvadroks.impuls.tele_tv.resources.uikit.UiText
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.datetime.LocalDate
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
-data class PlayerScreenState @OptIn(ExperimentalTime::class) constructor(
+data class PlayerScreenState  (
     val credintial: Credintial? = null,
     val tvChannels: ImmutableList<TvChannel> = persistentListOf(),
     val isLoading: Boolean = false,

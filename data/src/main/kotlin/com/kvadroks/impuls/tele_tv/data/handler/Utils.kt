@@ -7,7 +7,7 @@ import com.kvadroks.impuls.tele_tv.domain.model.TvEpg
 fun Context.pathToDownloadFile(fileName: String): String =
     "${externalCacheDir?.absolutePath}/$fileName"
 
-fun com.kvadroks.impuls.tele_tv.data.remote.EpgDataResponse.convertToTvEpg(): List<TvEpg> {
+fun EpgDataResponse.convertToTvEpg(): List<TvEpg> {
     return epgDtos.map {
         TvEpg(
             ageRating = if (it.ageRating == -1) 0 else it.ageRating,

@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class GroupResponseDto(
     @SerialName("app")
-    val appResponseDto: com.kvadroks.impuls.tele_tv.data.remote.AppResponseDto,
+    val appResponseDto: AppResponseDto,
     @SerialName("createdDate")
     val createdDate: String,
     @SerialName("id")

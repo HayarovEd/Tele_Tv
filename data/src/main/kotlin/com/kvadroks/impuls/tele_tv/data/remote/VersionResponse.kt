@@ -9,7 +9,7 @@ data class VersionResponse(
     @SerialName("createdDate")
     val createdDate: String,
     @SerialName("group")
-    val groupResponseDto: com.kvadroks.impuls.tele_tv.data.remote.GroupResponseDto,
+    val groupResponseDto: GroupResponseDto,
     @SerialName("hasFile")
     val hasFile: Boolean,
     @SerialName("id")

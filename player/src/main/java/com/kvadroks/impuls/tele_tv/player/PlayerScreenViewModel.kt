@@ -334,7 +334,6 @@ class PlayerScreenViewModel(
         }
     }
 
-    @OptIn(ExperimentalTime::class)
     private fun getCurrentTime() {
         viewModelScope.launch {
             while (true) {

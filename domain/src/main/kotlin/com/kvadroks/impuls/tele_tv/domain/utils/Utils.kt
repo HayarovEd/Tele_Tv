@@ -5,11 +5,9 @@ import com.kvadroks.impuls.tele_tv.domain.model.TvChannel
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 
-@OptIn(ExperimentalTime::class)
 fun Long.calculateHoursMins(): String {
     val instant = Instant.fromEpochSeconds(this)
     val localDateTime = instant.toLocalDateTime(TimeZone.currentSystemDefault())
@@ -18,7 +16,6 @@ fun Long.calculateHoursMins(): String {
     }"
 }
 
-@OptIn(ExperimentalTime::class)
 fun Long.convertToDate(): LocalDate {
     val instant = Instant.fromEpochSeconds(this)
     return instant.toLocalDateTime(TimeZone.currentSystemDefault()).date

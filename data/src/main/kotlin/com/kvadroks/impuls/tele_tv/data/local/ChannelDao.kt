@@ -12,8 +12,8 @@ import kotlinx.coroutines.flow.Flow
 interface ChannelDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertTvChannel(tvChannelEntity: com.kvadroks.impuls.tele_tv.data.local.TvChannelEntity)
+    suspend fun insertTvChannel(tvChannelEntity: TvChannelEntity)
 
     @Query("SELECT * FROM $TB_CHANNEL ORDER BY $TB_CHANNEL_TIME DESC LIMIT 10")
-    fun getLatest10Items(): Flow<List<com.kvadroks.impuls.tele_tv.data.local.TvChannelEntity>>
+    fun getLatest10Items(): Flow<List<TvChannelEntity>>
 }

@@ -1,6 +1,6 @@
 package com.kvadroks.impuls.tele_tv.login
 
-import com.kvadroks.resources.uikit.UiText
+import com.kvadroks.impuls.tele_tv.resources.uikit.UiText
 
 
 data class LoginScreenState(
