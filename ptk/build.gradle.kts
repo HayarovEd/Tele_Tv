@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.edurda77.impuls.ptk"
+    namespace = "com.kvadroks.impuls.ptk"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.edurda77.impuls.ptk"
+        applicationId = "com.kvadroks.impuls.ptk"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = libs.versions.versionCode.get().toInt()

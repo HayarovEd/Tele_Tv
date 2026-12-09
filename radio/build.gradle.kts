@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.edurda77.impuls.radio"
+    namespace = "com.kvadroks.impuls.radio"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {

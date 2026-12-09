@@ -1,4 +1,4 @@
-package com.edurda77.impuls.tele_tv.login
+package com.kvadroks.impuls.tele_tv.login
 
 import org.junit.Test
 

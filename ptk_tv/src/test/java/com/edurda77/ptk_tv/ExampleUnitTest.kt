@@ -1,4 +1,4 @@
-package com.edurda77.ptk_tv
+package com.kvadroks.ptk_tv
 
 import org.junit.Test
 

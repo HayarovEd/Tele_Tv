@@ -1,4 +1,4 @@
-package com.edurda77.base_module
+package com.kvadroks.base_module
 
 import org.junit.Test
 

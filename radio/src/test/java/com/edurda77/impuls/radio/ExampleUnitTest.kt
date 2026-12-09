@@ -1,4 +1,4 @@
-package com.edurda77.impuls.radio
+package com.kvadroks.impuls.radio
 
 import org.junit.Test
 

@@ -6,13 +6,13 @@ plugins {
 }
 
 android {
-    namespace = "com.edurda77.ptk_tv"
+    namespace = "com.kvadroks.ptk_tv"
     compileSdk {
         version = release(libs.versions.compileSdk.get().toInt())
     }
 
     defaultConfig {
-        applicationId = "com.edurda77.ptk_tv"
+        applicationId = "com.kvadroks.ptk_tv"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = libs.versions.versionCode.get().toInt()

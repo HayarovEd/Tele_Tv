@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.edurda77.impuls.tele_tv.resources"
+    namespace = "com.kvadroks.impuls.tele_tv.resources"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {

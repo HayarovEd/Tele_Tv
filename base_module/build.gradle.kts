@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.edurda77.base_module"
+    namespace = "com.kvadroks.base_module"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {

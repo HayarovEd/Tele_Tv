@@ -18,7 +18,7 @@
 
 
     <application
-        android:name=".TeleApp"
+        android:name="com.kvadroks.impuls.tele_tv.channels_tv.TeleApp"
         android:allowBackup="true"
         android:usesCleartextTraffic="true"
         android:banner="@mipmap/app_banner"
@@ -28,7 +28,7 @@
         tools:replace="android:label"
         android:theme="@style/Theme.Tele_Tv">
         <activity
-            android:name=".MainActivity"
+            android:name="com.kvadroks.impuls.tele_tv.channels_tv.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
