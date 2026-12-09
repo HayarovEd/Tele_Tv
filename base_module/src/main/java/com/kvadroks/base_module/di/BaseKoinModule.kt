@@ -7,10 +7,8 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
-import com.kvadroks.impuls.tele_tv.data.local.TeleTVDatabase
 import com.kvadroks.impuls.tele_tv.domain.utils.APP_PREFERENCES
 import com.kvadroks.impuls.tele_tv.domain.utils.BASE_URL
-import com.kvadroks.impuls.tele_tv.domain.utils.TELE_TV_DB
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
@@ -34,7 +32,7 @@ val baseModule = module {
                 produceNewData = { emptyPreferences() }
             ),
             scope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
-            produceFile = { androidContext().preferencesDataStoreFile(_root_ide_package_.com.kvadroks.impuls.tele_tv.domain.utils.APP_PREFERENCES) }
+            produceFile = { androidContext().preferencesDataStoreFile(APP_PREFERENCES) }
         )
     }
     single<HttpClient> {
@@ -45,7 +43,7 @@ val baseModule = module {
                 socketTimeoutMillis = 100000
             }
             defaultRequest {
-                url(_root_ide_package_.com.kvadroks.impuls.tele_tv.domain.utils.BASE_URL)
+                url(BASE_URL)
             }
             install(Logging) {
                 logger = Logger.DEFAULT
