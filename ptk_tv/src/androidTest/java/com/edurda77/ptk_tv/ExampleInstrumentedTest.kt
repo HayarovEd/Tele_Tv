@@ -1,4 +1,4 @@
-package com.edurda77.ptk_tv
+package com.kvadroks.ptk_tv
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -19,6 +19,6 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.edurda77.ptk_tv", appContext.packageName)
+        assertEquals("com.kvadroks.ptk_tv", appContext.packageName)
     }
 }

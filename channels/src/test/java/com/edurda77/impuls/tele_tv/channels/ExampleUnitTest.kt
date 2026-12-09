@@ -1,4 +1,4 @@
-package com.edurda77.impuls.tele_tv.channels
+package com.kvadroks.impuls.tele_tv.channels
 
 import org.junit.Test
 

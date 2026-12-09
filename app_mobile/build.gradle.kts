@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.edurda77.impuls.tele_tv.app_mobile"
+    namespace = "com.kvadroks.impuls.tele_tv.app_mobile"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.edurda77.impuls.tele_tv.app_mobile"
+        applicationId = "com.kvadroks.impuls.tele_tv.app_mobile"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = libs.versions.versionCode.get().toInt()

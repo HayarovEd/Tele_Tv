@@ -1,4 +1,4 @@
-package com.edurda77.impuls.tele_tv.player
+package com.kvadroks.impuls.tele_tv.player
 
 import org.junit.Test
 
