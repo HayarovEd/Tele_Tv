@@ -1,4 +1,4 @@
-package com.kvadroks.impuls.tele_tv.channels_tv
+package com.kvadroks.tele_tv.channels_tv
 
 import android.app.Application
 import com.kvadroks.base_module.di.baseModule

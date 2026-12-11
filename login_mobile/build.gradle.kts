@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kvadroks.impuls.tele_tv.login_mobile"
+    namespace = "com.kvadroks.tele_tv.login_mobile"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {

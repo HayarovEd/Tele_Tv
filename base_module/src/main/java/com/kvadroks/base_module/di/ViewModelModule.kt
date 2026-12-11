@@ -1,9 +1,9 @@
 package com.kvadroks.base_module.di
 
-import com.kvadroks.impuls.tele_tv.channels.ChannelsScreenViewModel
-import com.kvadroks.impuls.tele_tv.login.LoginScreenViewModel
-import com.kvadroks.impuls.tele_tv.player.PlayerScreenViewModel
-import com.kvadroks.impuls.tele_tv.splash.SplashScreenViewModel
+import com.kvadroks.tele_tv.channels.ChannelsScreenViewModel
+import com.kvadroks.tele_tv.login.LoginScreenViewModel
+import com.kvadroks.tele_tv.player.PlayerScreenViewModel
+import com.kvadroks.tele_tv.splash.SplashScreenViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 

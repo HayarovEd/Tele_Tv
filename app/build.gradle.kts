@@ -9,11 +9,11 @@ plugins {
     alias(libs.plugins.ksp)
 }
 android {
-    namespace = "com.kvadroks.impuls.tele_tv"
+    namespace = "com.kvadroks.tele_tv"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.kvadroks.impuls.tele_tv"
+        applicationId = "com.kvadroks.tele_tv"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = libs.versions.versionCode.get().toInt()

@@ -1,4 +1,4 @@
-package com.kvadroks.impuls.tele_tv.channels_tv
+package com.kvadroks.tele_tv.channels_tv
 
 import android.os.BatteryManager
 import android.os.Build
@@ -10,11 +10,11 @@ import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import com.kvadroks.base_module.navigation.NavController
-import com.kvadroks.impuls.tele_tv.domain.utils.DOWNLOAD_TV_URL
-import com.kvadroks.impuls.tele_tv.resources.model.NavigationRoute
-import com.kvadroks.impuls.tele_tv.resources.model.TypeFactory
-import com.kvadroks.impuls.tele_tv.resources.theme.Tele_TvTheme
-import com.kvadroks.impuls.tele_tv.resources.uikit.KeepScreenOn
+import com.kvadroks.tele_tv.domain.utils.DOWNLOAD_TV_URL
+import com.kvadroks.tele_tv.resources.model.NavigationRoute
+import com.kvadroks.tele_tv.resources.model.TypeFactory
+import com.kvadroks.tele_tv.resources.theme.Tele_TvTheme
+import com.kvadroks.tele_tv.resources.uikit.KeepScreenOn
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

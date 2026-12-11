@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.kvadroks.impuls.tele_tv.data"
+    namespace = "com.kvadroks.tele_tv.data"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {

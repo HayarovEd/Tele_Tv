@@ -4,12 +4,12 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.kvadroks.impuls.tele_tv.channels.ChannelsScreenRoot
-import com.kvadroks.impuls.tele_tv.login.LoginScreenRoot
-import com.kvadroks.impuls.tele_tv.player.PlayerScreenRoot
-import com.kvadroks.impuls.tele_tv.resources.model.NavigationRoute
-import com.kvadroks.impuls.tele_tv.resources.model.TypeFactory
-import com.kvadroks.impuls.tele_tv.splash.SplashScreenRoot
+import com.kvadroks.tele_tv.channels.ChannelsScreenRoot
+import com.kvadroks.tele_tv.login.LoginScreenRoot
+import com.kvadroks.tele_tv.player.PlayerScreenRoot
+import com.kvadroks.tele_tv.resources.model.NavigationRoute
+import com.kvadroks.tele_tv.resources.model.TypeFactory
+import com.kvadroks.tele_tv.splash.SplashScreenRoot
 
 @Composable
 fun NavController(

@@ -13,7 +13,7 @@
         android:required="false" />
 
     <application
-        android:name="com.kvadroks.impuls.tele_tv.TeleApp"
+        android:name="com.kvadroks.tele_tv.com.kvadroks.tele_tv.TeleApp"
         android:allowBackup="true"
         android:usesCleartextTraffic="true"
         android:banner="@mipmap/app_banner"
@@ -24,7 +24,7 @@
         tools:replace="android:label"
         android:theme="@style/Theme.Tele_Tv">
         <activity
-            android:name="com.kvadroks.impuls.tele_tv.MainActivity"
+            android:name="com.kvadroks.tele_tv.com.kvadroks.tele_tv.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -34,7 +34,7 @@
             </intent-filter>
         </activity>
         <receiver
-            android:name="com.kvadroks.impuls.tele_tv.UnlockReceiver"
+            android:name="com.kvadroks.tele_tv.com.kvadroks.tele_tv.UnlockReceiver"
             android:enabled="true"
             android:exported="false">
             <intent-filter>
